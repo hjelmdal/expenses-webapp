@@ -24,6 +24,8 @@ export default defineNuxtConfig({
   // Egen build-mappe til testserveren, så den ikke deler .nuxt (og dev-låsen)
   // med manager'ens dev-server og vælter den — det fik dev-PWA'en til at genindlæse.
   buildDir: process.env.EXPENSES_BUILD_DIR || '.nuxt',
+  // Skal blive slået fra: det lukker også @nuxt/devtools-onboard (nuxt 4.7), som ellers giver dev-serveren et
+  // /__devtools/-endpoint, hvor en browser kan bede om `pnpm add` (security-review #1485).
   devtools: { enabled: false },
   // Ikonerne bundtes i appen, så de også vises offline (ellers hentes de fra serveren).
   icon: { clientBundle: { scan: true } },

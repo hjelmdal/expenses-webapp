@@ -12,4 +12,15 @@ allowBuilds:
 
 # CVE-2026-140097 (Compass #1216): Vites dev-server. Løfter kun sårbare versioner; senere opgraderinger røres ikke.
 overrides:
-  'vite@<8.3.7': '8.3.7'
+  'vite@<8.3.7': '^8.3.7'
+  # CVE-oprydning (Compass #1485): transitive pakker, hvor forælderen ikke selv er rettet.
+  # Devtools er slået fra (nuxt.config.ts); 3.4.5 har ikke længere simple-git med (critical).
+  '@nuxt/devtools@<3.4.5': '^3.4.5'
+  # node-pre-gyp (via @vercel/nft) kræver tar ^7; nft bruger kun binær-opslaget, ikke tar.
+  'tar@<8.0.2': '^8.0.2'
+  # readdir-glob (via archiver i nitropack) kræver minimatch ^10; bruger kun Minimatch-klassen.
+  'minimatch@>=10 <11.0.8': '^11.0.8'
+  # Ikke en CVE: unimport 7.2.x overser auto-importen i `a ? f(x) : await readBody(e)`, så
+  # POST /api/projects/:id/entries fejlede med "readBody is not defined". 7.1.0 er sidste gode.
+  # Fjernes, når en rettet 7.2.x/7.3 er ude, og den sag er testet.
+  'unimport@>=7.2.0 <7.3.0': '7.1.0'
